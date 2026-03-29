@@ -1,0 +1,403 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Dashboard" %}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <!-- Page Header -->
+    <div class="px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white">{% trans "Dashboard" %}</h1>
+            <p class="mt-2 text-sm sm:text-base text-gray-600 dark:text-gray-400">{% trans "Welcome back" %}, {{ user.username }}!</p>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="px-4 sm:px-6 lg:px-8 pb-8">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Stats Cards - Responsive Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8">
+                <!-- Total Sales Card -->
+                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-lg rounded-xl transition-all duration-300 hover:shadow-xl">
+                    <div class="p-4 sm:p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="bg-gradient-to-r from-green-400 to-green-600 rounded-lg p-3">
+                                    <i class="fas fa-dollar-sign text-white text-lg sm:text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4 w-0 flex-1">
+                                <dl>
+                                    <dt class="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400 truncate">{% trans "Total Sales" %}</dt>
+                                    <dd class="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white">$12,345.67</dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-700 px-4 sm:px-6 py-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs sm:text-sm text-green-600 font-medium">{% trans "↑ 12%" %}</span>
+                            <span class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">{% trans "from last month" %}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Total Products Card -->
+                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-lg rounded-xl transition-all duration-300 hover:shadow-xl">
+                    <div class="p-4 sm:p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="bg-gradient-to-r from-blue-400 to-blue-600 rounded-lg p-3">
+                                    <i class="fas fa-box text-white text-lg sm:text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4 w-0 flex-1">
+                                <dl>
+                                    <dt class="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400 truncate">{% trans "Total Products" %}</dt>
+                                    <dd class="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white">234</dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-700 px-4 sm:px-6 py-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs sm:text-sm text-blue-600 font-medium">{% trans "↑ 8%" %}</span>
+                            <span class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">{% trans "from last month" %}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Low Stock Alert Card -->
+                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-lg rounded-xl transition-all duration-300 hover:shadow-xl">
+                    <div class="p-4 sm:p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="bg-gradient-to-r from-yellow-400 to-yellow-600 rounded-lg p-3">
+                                    <i class="fas fa-exclamation-triangle text-white text-lg sm:text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4 w-0 flex-1">
+                                <dl>
+                                    <dt class="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400 truncate">{% trans "Low Stock Items" %}</dt>
+                                    <dd class="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white">12</dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-700 px-4 sm:px-6 py-3">
+                        <div class="flex items-center justify-between">
+                            <a href="{% url 'products:list' %}" class="text-xs sm:text-sm text-yellow-600 font-medium hover:text-yellow-500">{% trans "View all" %} →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Today's Transactions Card -->
+                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-lg rounded-xl transition-all duration-300 hover:shadow-xl">
+                    <div class="p-4 sm:p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="bg-gradient-to-r from-purple-400 to-purple-600 rounded-lg p-3">
+                                    <i class="fas fa-shopping-cart text-white text-lg sm:text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4 w-0 flex-1">
+                                <dl>
+                                    <dt class="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400 truncate">{% trans "Today's Transactions" %}</dt>
+                                    <dd class="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white">45</dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-700 px-4 sm:px-6 py-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs sm:text-sm text-purple-600 font-medium">{% trans "↑ 15%" %}</span>
+                            <span class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">{% trans "from yesterday" %}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts Section - Responsive Layout -->
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
+                <!-- Sales Chart -->
+                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+                        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mb-2 sm:mb-0">{% trans "Sales Overview" %}</h3>
+                        <select class="text-xs sm:text-sm border border-gray-300 dark:border-gray-600 rounded-md px-2 py-1 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                            <option>{% trans "Last 7 days" %}</option>
+                            <option>{% trans "Last 30 days" %}</option>
+                            <option>{% trans "Last 3 months" %}</option>
+                        </select>
+                    </div>
+                    <div class="h-48 sm:h-64">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Category Distribution Chart -->
+                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+                        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mb-2 sm:mb-0">{% trans "Category Distribution" %}</h3>
+                        <button class="text-xs sm:text-sm text-blue-600 hover:text-blue-500 font-medium">
+                            {% trans "View Details" %} →
+                        </button>
+                    </div>
+                    <div class="h-48 sm:h-64">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activities and AI Chat Section - Responsive -->
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6">
+                <!-- Recent Activities -->
+                <div class="xl:col-span-2 bg-white dark:bg-gray-800 shadow-lg rounded-xl p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 sm:mb-6">
+                        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mb-2 sm:mb-0">{% trans "Recent Activities" %}</h3>
+                        <a href="#" class="text-xs sm:text-sm text-blue-600 hover:text-blue-500 font-medium">{% trans "View all" %} →</a>
+                    </div>
+                    
+                    <div class="space-y-3 sm:space-y-4">
+                        <!-- Activity Item 1 -->
+                        <div class="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                            <div class="flex-shrink-0">
+                                <div class="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center">
+                                    <i class="fas fa-plus text-green-600 text-sm"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm text-gray-900 dark:text-white">
+                                    <span class="font-medium">{{ user.username }}</span> {% trans "added new product" %} <span class="font-medium">Organic Apples</span>
+                                </p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{% trans "2 hours ago" %}</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Activity Item 2 -->
+                        <div class="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                            <div class="flex-shrink-0">
+                                <div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center">
+                                    <i class="fas fa-shopping-cart text-blue-600 text-sm"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm text-gray-900 dark:text-white">
+                                    <span class="font-medium">{{ user.username }}</span> {% trans "completed sale" %} <span class="font-medium">$45.67</span>
+                                </p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{% trans "3 hours ago" %}</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Activity Item 3 -->
+                        <div class="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                            <div class="flex-shrink-0">
+                                <div class="h-8 w-8 rounded-full bg-yellow-100 flex items-center justify-center">
+                                    <i class="fas fa-edit text-yellow-600 text-sm"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm text-gray-900 dark:text-white">
+                                    <span class="font-medium">{{ user.username }}</span> {% trans "updated product" %} <span class="font-medium">Whole Milk</span>
+                                </p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{% trans "5 hours ago" %}</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Activity Item 4 -->
+                        <div class="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                            <div class="flex-shrink-0">
+                                <div class="h-8 w-8 rounded-full bg-purple-100 flex items-center justify-center">
+                                    <i class="fas fa-tags text-purple-600 text-sm"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm text-gray-900 dark:text-white">
+                                    <span class="font-medium">{{ user.username }}</span> {% trans "created category" %} <span class="font-medium">Dairy Products</span>
+                                </p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{% trans "6 hours ago" %}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Chat Widget -->
+                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl flex flex-col h-[500px] sm:h-[600px]">
+                    <!-- Chat Header -->
+                    <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center">
+                                    <i class="fas fa-robot text-green-600 text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-gray-900 dark:text-white">{% trans "AI Assistant" %}</h4>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">{% trans "Online" %}</p>
+                                </div>
+                            </div>
+                            <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                                <i class="fas fa-expand-alt text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Messages -->
+                    <div class="flex-1 p-4 overflow-y-auto">
+                        <div class="space-y-3">
+                            <!-- AI Message -->
+                            <div class="flex items-start space-x-2">
+                                <div class="h-6 w-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-robot text-green-600 text-xs"></i>
+                                </div>
+                                <div class="bg-gray-100 dark:bg-gray-700 rounded-lg p-2 max-w-[80%]">
+                                    <p class="text-xs text-gray-900 dark:text-white">
+                                        {% trans "Hello! How can I help you with your grocery store today?" %}
+                                    </p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">10:30 AM</p>
+                                </div>
+                            </div>
+                            
+                            <!-- User Message -->
+                            <div class="flex items-start space-x-2 justify-end">
+                                <div class="bg-green-600 text-white rounded-lg p-2 max-w-[80%]">
+                                    <p class="text-xs">
+                                        {% trans "What are my best-selling products?" %}
+                                    </p>
+                                    <p class="text-xs text-green-100 mt-1">10:32 AM</p>
+                                </div>
+                            </div>
+                            
+                            <!-- AI Response -->
+                            <div class="flex items-start space-x-2">
+                                <div class="h-6 w-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-robot text-green-600 text-xs"></i>
+                                </div>
+                                <div class="bg-gray-100 dark:bg-gray-700 rounded-lg p-2 max-w-[80%]">
+                                    <p class="text-xs text-gray-900 dark:text-white">
+                                        {% trans "Your top 3 best-selling products are: Organic Apples, Whole Milk, and Chicken Breast. Would you like detailed sales data for any of these?" %}
+                                    </p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">10:33 AM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Input -->
+                    <div class="p-4 border-t border-gray-200 dark:border-gray-700">
+                        <div class="flex space-x-2">
+                            <input type="text" 
+                                   placeholder="{% trans 'Type your message...' %}" 
+                                   class="flex-1 text-xs sm:text-sm border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-white">
+                            <button class="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-lg">
+                                <i class="fas fa-paper-plane text-xs sm:text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Responsive Charts
+function createResponsiveChart(ctx, config) {
+    return new Chart(ctx, {
+        ...config,
+        options: {
+            ...config.options,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                ...config.options.plugins,
+                legend: {
+                    display: window.innerWidth > 768
+                }
+            }
+        }
+    });
+}
+
+// Sales Chart
+const salesCtx = document.getElementById('salesChart');
+if (salesCtx) {
+    createResponsiveChart(salesCtx.getContext('2d'), {
+        type: 'line',
+        data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{
+                label: '{% trans "Sales" %}',
+                data: [1200, 1900, 1500, 2500, 2200, 3000, 2800],
+                borderColor: 'rgb(16, 185, 129)',
+                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return '$' + value.toLocaleString();
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+// Category Chart
+const categoryCtx = document.getElementById('categoryChart');
+if (categoryCtx) {
+    createResponsiveChart(categoryCtx.getContext('2d'), {
+        type: 'doughnut',
+        data: {
+            labels: ['{% trans "Fruits" %}', '{% trans "Vegetables" %}', '{% trans "Dairy" %}', '{% trans "Bakery" %}', '{% trans "Meat" %}'],
+            datasets: [{
+                data: [30, 25, 20, 15, 10],
+                backgroundColor: [
+                    'rgba(16, 185, 129, 0.8)',
+                    'rgba(59, 130, 246, 0.8)',
+                    'rgba(245, 158, 11, 0.8)',
+                    'rgba(239, 68, 68, 0.8)',
+                    'rgba(139, 92, 246, 0.8)'
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        padding: 10,
+                        font: {
+                            size: window.innerWidth > 768 ? 12 : 10
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+// Handle window resize
+window.addEventListener('resize', () => {
+    if (salesCtx) salesCtx.chart.resize();
+    if (categoryCtx) categoryCtx.chart.resize();
+});
+</script>
+{% endblock %}

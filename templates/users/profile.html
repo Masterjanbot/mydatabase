@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Profile" %}{% endblock %}
+
+{% block content %}
+<div class="px-4 py-6 sm:px-0">
+    <!-- Page Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white">{% trans "My Profile" %}</h1>
+        <p class="mt-2 text-gray-600 dark:text-gray-400">{% trans "Manage your personal information" %}</p>
+    </div>
+    
+    <!-- Profile Information -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Profile Card -->
+        <div class="lg:col-span-1">
+            <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6">
+                <div class="text-center">
+                    {% if user.profile.profile_picture %}
+                        <img src="{{ user.profile.profile_picture.url }}" alt="{{ user.username }}" class="h-24 w-24 rounded-full mx-auto mb-4">
+                    {% else %}
+                        <div class="h-24 w-24 rounded-full bg-green-500 flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white text-3xl font-bold">{{ user.username|upper|slice:":1" }}</span>
+                        </div>
+                    {% endif %}
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">{{ user.get_full_name|default:user.username }}</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">{{ user.get_role_display }}</p>
+                    <div class="mt-4">
+                        <span class="px-3 py-1 text-sm font-medium rounded-full 
+                            {% if user.is_active_employee %}bg-green-100 text-green-800
+                            {% else %}bg-red-100 text-red-800{% endif %}">
+                            {% if user.is_active_employee %}{% trans "Active" %}{% else %}{% trans "Inactive" %}{% endif %}
+                        </span>
+                    </div>
+                    <div class="mt-6">
+                        <a href="{% url 'users:profile_edit' %}" class="w-full bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md">
+                            <i class="fas fa-edit mr-2"></i>{% trans "Edit Profile" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Details -->
+        <div class="lg:col-span-2 space-y-6">
+            <!-- Personal Information -->
+            <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6">
+                <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-4">{% trans "Personal Information" %}</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{% trans "First Name" %}</label>
+                        <p class="text-gray-900 dark:text-white">{{ user.first_name|default:"-" }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{% trans "Last Name" %}</label>
+                        <p class="text-gray-900 dark:text-white">{{ user.last_name|default:"-" }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{% trans "Username" %}</label>
+                        <p class="text-gray-900 dark:text-white">{{ user.username }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{% trans "Email" %}</label>
+                        <p class="text-gray-900 dark:text-white">{{ user.email }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{% trans "Phone" %}</label>
+                        <p class="text-gray-900 dark:text-white">{{ user.phone|default:"-" }}</p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{% trans "Address" %}</label>
+                        <p class="text-gray-900 dark:text-white">{{ user.address|default:"-" }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Employment Information -->
+            <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6">
+                <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-4">{% trans "Employment Information" %}</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{% trans "Role" %}</label>
+                        <p class="text-gray-900 dark:text-white">{{ user.get_role_display }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{% trans "Hire Date" %}</label>
+                        <p class="text-gray-900 dark:text-white">{{ user.hire_date|default:"-" }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{% trans "Date Joined" %}</label>
+                        <p class="text-gray-900 dark:text-white">{{ user.date_joined|date:"M d, Y" }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{% trans "Last Login" %}</label>
+                        <p class="text-gray-900 dark:text-white">{{ user.last_login|date:"M d, Y H:i"|default:"Never" }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6">
+                <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-4">{% trans "Recent Activity" %}</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="flex-shrink-0">
+                            <div class="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center">
+                                <i class="fas fa-plus text-green-600 text-sm"></i>
+                            </div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm text-gray-900 dark:text-white">
+                                {% trans "Added new product" %} <span class="font-medium">Organic Apples</span>
+                            </p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">2 hours ago</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-3">
+                        <div class="flex-shrink-0">
+                            <div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center">
+                                <i class="fas fa-shopping-cart text-blue-600 text-sm"></i>
+                            </div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm text-gray-900 dark:text-white">
+                                {% trans "Completed sale" %} - <span class="font-medium">$45.67</span>
+                            </p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">3 hours ago</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-3">
+                        <div class="flex-shrink-0">
+                            <div class="h-8 w-8 rounded-full bg-yellow-100 flex items-center justify-center">
+                                <i class="fas fa-edit text-yellow-600 text-sm"></i>
+                            </div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm text-gray-900 dark:text-white">
+                                {% trans "Updated product" %} <span class="font-medium">Whole Milk</span>
+                            </p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">5 hours ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

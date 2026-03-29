@@ -1,0 +1,529 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Analytics" %}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <!-- Page Header -->
+    <div class="px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white">{% trans "Analytics" %}</h1>
+            <p class="mt-2 text-sm sm:text-base text-gray-600 dark:text-gray-400">{% trans "Detailed insights and reports" %}</p>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="px-4 sm:px-6 lg:px-8 pb-8">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Date Range Selector -->
+            <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-4 sm:p-6 mb-6 sm:mb-8">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                        <div class="w-full sm:w-auto">
+                            <label class="block text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 sm:mb-2">{% trans "Start Date" %}</label>
+                            <input type="date" class="w-full sm:w-auto px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-white text-sm">
+                        </div>
+                        <div class="w-full sm:w-auto">
+                            <label class="block text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 sm:mb-2">{% trans "End Date" %}</label>
+                            <input type="date" class="w-full sm:w-auto px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-white text-sm">
+                        </div>
+                        <div class="w-full sm:w-auto">
+                            <label class="block text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 sm:mb-2">&nbsp;</label>
+                            <button class="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                <i class="fas fa-filter mr-2"></i>{% trans "Apply Filter" %}
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2 sm:gap-3">
+                        <button class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                            <i class="fas fa-download mr-1 sm:mr-2"></i>{% trans "Export PDF" %}
+                        </button>
+                        <button class="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 text-white px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                            <i class="fas fa-file-excel mr-1 sm:mr-2"></i>{% trans "Export Excel" %}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Key Metrics -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8">
+                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-4 sm:p-6 hover:shadow-xl transition-shadow">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="bg-gradient-to-r from-green-400 to-green-600 rounded-lg p-3">
+                                <i class="fas fa-dollar-sign text-white text-lg sm:text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4 w-0 flex-1">
+                            <dl>
+                                <dt class="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400 truncate">{% trans "Total Revenue" %}</dt>
+                                <dd class="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white">$45,678.90</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-4 sm:p-6 hover:shadow-xl transition-shadow">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="bg-gradient-to-r from-blue-400 to-blue-600 rounded-lg p-3">
+                                <i class="fas fa-shopping-cart text-white text-lg sm:text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4 w-0 flex-1">
+                            <dl>
+                                <dt class="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400 truncate">{% trans "Total Orders" %}</dt>
+                                <dd class="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white">1,234</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-4 sm:p-6 hover:shadow-xl transition-shadow">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="bg-gradient-to-r from-yellow-400 to-yellow-600 rounded-lg p-3">
+                                <i class="fas fa-users text-white text-lg sm:text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4 w-0 flex-1">
+                            <dl>
+                                <dt class="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400 truncate">{% trans "Customers" %}</dt>
+                                <dd class="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white">567</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-4 sm:p-6 hover:shadow-xl transition-shadow">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="bg-gradient-to-r from-purple-400 to-purple-600 rounded-lg p-3">
+                                <i class="fas fa-chart-line text-white text-lg sm:text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4 w-0 flex-1">
+                            <dl>
+                                <dt class="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400 truncate">{% trans "Avg. Order Value" %}</dt>
+                                <dd class="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white">$37.02</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
+                <!-- Revenue Trend -->
+                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+                        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mb-2 sm:mb-0">{% trans "Revenue Trend" %}</h3>
+                        <select class="text-xs sm:text-sm border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-1.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                            <option>{% trans "Last 7 days" %}</option>
+                            <option>{% trans "Last 30 days" %}</option>
+                            <option>{% trans "Last 3 months" %}</option>
+                        </select>
+                    </div>
+                    <div class="h-64 sm:h-80">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Sales by Category -->
+                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+                        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mb-2 sm:mb-0">{% trans "Sales by Category" %}</h3>
+                        <button class="text-xs sm:text-sm text-blue-600 hover:text-blue-500 font-medium">
+                            {% trans "View Details" %} →
+                        </button>
+                    </div>
+                    <div class="h-64 sm:h-80">
+                        <canvas id="categorySalesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tables Section -->
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6">
+                <!-- Top Selling Products -->
+                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+                        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mb-2 sm:mb-0">{% trans "Top Selling Products" %}</h3>
+                        <a href="#" class="text-xs sm:text-sm text-blue-600 hover:text-blue-500 font-medium">
+                            {% trans "View All" %} →
+                        </a>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                            <thead class="bg-gray-50 dark:bg-gray-700">
+                                <tr>
+                                    <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                                        {% trans "Product" %}
+                                    </th>
+                                    <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider hidden sm:table-cell">
+                                        {% trans "Units Sold" %}
+                                    </th>
+                                    <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                                        {% trans "Revenue" %}
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-8 w-8">
+                                                <div class="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center">
+                                                    <i class="fas fa-apple-alt text-green-600 text-sm"></i>
+                                                </div>
+                                            </div>
+                                            <div class="ml-3 sm:ml-4">
+                                                <div class="text-sm font-medium text-gray-900 dark:text-white">Organic Apples</div>
+                                                <div class="hidden sm:block text-xs text-gray-500 dark:text-gray-400">Fruits</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white hidden sm:table-cell">
+                                        156
+                                    </td>
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                                        $622.44
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-8 w-8">
+                                                <div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center">
+                                                    <i class="fas fa-cheese text-blue-600 text-sm"></i>
+                                                </div>
+                                            </div>
+                                            <div class="ml-3 sm:ml-4">
+                                                <div class="text-sm font-medium text-gray-900 dark:text-white">Whole Milk</div>
+                                                <div class="hidden sm:block text-xs text-gray-500 dark:text-gray-400">Dairy</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white hidden sm:table-cell">
+                                        142
+                                    </td>
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                                        $495.58
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-8 w-8">
+                                                <div class="h-8 w-8 rounded-full bg-red-100 flex items-center justify-center">
+                                                    <i class="fas fa-drumstick-bite text-red-600 text-sm"></i>
+                                                </div>
+                                            </div>
+                                            <div class="ml-3 sm:ml-4">
+                                                <div class="text-sm font-medium text-gray-900 dark:text-white">Chicken Breast</div>
+                                                <div class="hidden sm:block text-xs text-gray-500 dark:text-gray-400">Meat</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white hidden sm:table-cell">
+                                        98
+                                    </td>
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                                        $881.02
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Top Customers -->
+                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+                        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mb-2 sm:mb-0">{% trans "Top Customers" %}</h3>
+                        <a href="#" class="text-xs sm:text-sm text-blue-600 hover:text-blue-500 font-medium">
+                            {% trans "View All" %} →
+                        </a>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                            <thead class="bg-gray-50 dark:bg-gray-700">
+                                <tr>
+                                    <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                                        {% trans "Customer" %}
+                                    </th>
+                                    <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider hidden sm:table-cell">
+                                        {% trans "Orders" %}
+                                    </th>
+                                    <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                                        {% trans "Total Spent" %}
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-10 w-10">
+                                                <img class="h-10 w-10 rounded-full" src="https://picsum.photos/seed/user1/40/40.jpg" alt="">
+                                            </div>
+                                            <div class="ml-3 sm:ml-4">
+                                                <div class="text-sm font-medium text-gray-900 dark:text-white">John Smith</div>
+                                                <div class="hidden sm:block text-xs text-gray-500 dark:text-gray-400">Premium Member</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white hidden sm:table-cell">
+                                        23
+                                    </td>
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                                        $456.78
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-10 w-10">
+                                                <img class="h-10 w-10 rounded-full" src="https://picsum.photos/seed/user2/40/40.jpg" alt="">
+                                            </div>
+                                            <div class="ml-3 sm:ml-4">
+                                                <div class="text-sm font-medium text-gray-900 dark:text-white">Sarah Johnson</div>
+                                                <div class="hidden sm:block text-xs text-gray-500 dark:text-gray-400">Regular Member</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white hidden sm:table-cell">
+                                        18
+                                    </td>
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                                        $324.56
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-10 w-10">
+                                                <img class="h-10 w-10 rounded-full" src="https://picsum.photos/seed/user3/40/40.jpg" alt="">
+                                            </div>
+                                            <div class="ml-3 sm:ml-4">
+                                                <div class="text-sm font-medium text-gray-900 dark:text-white">Mike Davis</div>
+                                                <div class="hidden sm:block text-xs text-gray-500 dark:text-gray-400">New Member</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white hidden sm:table-cell">
+                                        15
+                                    </td>
+                                    <td class="px-3 sm:px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                                        $289.34
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hourly Sales Distribution -->
+            <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-4 sm:p-6 mt-6 sm:mt-8">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+                    <h3 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mb-2 sm:mb-0">{% trans "Hourly Sales Distribution" %}</h3>
+                    <div class="flex items-center space-x-2 sm:space-x-4">
+                        <span class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">{% trans "Peak hours: 12PM - 4PM" %}</span>
+                        <button class="text-xs sm:text-sm text-blue-600 hover:text-blue-500 font-medium">
+                            {% trans "View Details" %} →
+                        </button>
+                    </div>
+                </div>
+                <div class="h-48 sm:h-64">
+                    <canvas id="hourlySalesChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Responsive Charts
+function createResponsiveChart(ctx, config) {
+    return new Chart(ctx, {
+        ...config,
+        options: {
+            ...config.options,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                ...config.options.plugins,
+                legend: {
+                    display: window.innerWidth > 640,
+                    position: 'bottom',
+                    labels: {
+                        padding: 10,
+                        font: {
+                            size: window.innerWidth > 768 ? 12 : 10
+                        }
+                    }
+                }
+            },
+            scales: {
+                ...config.options.scales,
+                x: {
+                    ticks: {
+                        font: {
+                            size: window.innerWidth > 768 ? 11 : 9
+                        }
+                    }
+                },
+                y: {
+                    ticks: {
+                        font: {
+                            size: window.innerWidth > 768 ? 11 : 9
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+// Revenue Trend Chart
+const revenueCtx = document.getElementById('revenueChart');
+if (revenueCtx) {
+    createResponsiveChart(revenueCtx.getContext('2d'), {
+        type: 'line',
+        data: {
+            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+            datasets: [{
+                label: '{% trans "Revenue" %}',
+                data: [12000, 15000, 11000, 17678],
+                borderColor: 'rgb(16, 185, 129)',
+                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                tension: 0.4,
+                fill: true,
+                pointRadius: window.innerWidth > 768 ? 4 : 3,
+                pointHoverRadius: window.innerWidth > 768 ? 6 : 5
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return '$' + value.toLocaleString();
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+// Category Sales Chart
+const categorySalesCtx = document.getElementById('categorySalesChart');
+if (categorySalesCtx) {
+    createResponsiveChart(categorySalesCtx.getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: ['{% trans "Fruits" %}', '{% trans "Vegetables" %}', '{% trans "Dairy" %}', '{% trans "Bakery" %}', '{% trans "Meat" %}'],
+            datasets: [{
+                label: '{% trans "Sales" %}',
+                data: [8500, 7200, 6800, 5400, 8900],
+                backgroundColor: [
+                    'rgba(16, 185, 129, 0.8)',
+                    'rgba(59, 130, 246, 0.8)',
+                    'rgba(245, 158, 11, 0.8)',
+                    'rgba(239, 68, 68, 0.8)',
+                    'rgba(139, 92, 246, 0.8)'
+                ],
+                borderWidth: 0,
+                borderRadius: window.innerWidth > 768 ? 6 : 4
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return '$' + value.toLocaleString();
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+// Hourly Sales Chart
+const hourlySalesCtx = document.getElementById('hourlySalesChart');
+if (hourlySalesCtx) {
+    createResponsiveChart(hourlySalesCtx.getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: ['6AM', '8AM', '10AM', '12PM', '2PM', '4PM', '6PM', '8PM'],
+            datasets: [{
+                label: '{% trans "Sales" %}',
+                data: [450, 890, 1234, 1567, 1345, 1123, 876, 567],
+                backgroundColor: 'rgba(16, 185, 129, 0.8)',
+                borderWidth: 0,
+                borderRadius: window.innerWidth > 768 ? 6 : 4
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return '$' + value.toLocaleString();
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+// Handle window resize
+window.addEventListener('resize', () => {
+    if (revenueCtx) revenueCtx.chart.resize();
+    if (categorySalesCtx) categorySalesCtx.resize();
+    if (hourlySalesCtx) hourlySalesCtx.chart.resize();
+});
+
+// Mobile table optimizations
+function optimizeTablesForMobile() {
+    if (window.innerWidth < 640) {
+        // Add mobile-specific table behaviors
+        document.querySelectorAll('table').forEach(table => {
+            table.classList.add('text-xs');
+        });
+    }
+}
+
+// Initialize on load
+document.addEventListener('DOMContentLoaded', optimizeTablesForMobile);
+window.addEventListener('resize', optimizeTablesForMobile);
+</script>
+{% endblock %}

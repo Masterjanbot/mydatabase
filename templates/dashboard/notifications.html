@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Notifications" %}{% endblock %}
+
+{% block content %}
+<div class="px-4 py-6 sm:px-0">
+    <!-- Page Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white">{% trans "Notifications" %}</h1>
+        <p class="mt-2 text-gray-600 dark:text-gray-400">{% trans "Stay updated with latest activities" %}</p>
+    </div>
+    
+    <!-- Notification Filters -->
+    <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6 mb-6">
+        <div class="flex flex-wrap items-center gap-4">
+            <button class="px-4 py-2 bg-green-600 text-white rounded-md">
+                {% trans "All" %}
+            </button>
+            <button class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md hover:bg-gray-300 dark:hover:bg-gray-600">
+                {% trans "Unread" %}
+            </button>
+            <button class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md hover:bg-gray-300 dark:hover:bg-gray-600">
+                {% trans "Info" %}
+            </button>
+            <button class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md hover:bg-gray-300 dark:hover:bg-gray-600">
+                {% trans "Success" %}
+            </button>
+            <button class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md hover:bg-gray-300 dark:hover:bg-gray-600">
+                {% trans "Warning" %}
+            </button>
+            <button class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md hover:bg-gray-300 dark:hover:bg-gray-600">
+                {% trans "Error" %}
+            </button>
+        </div>
+    </div>
+    
+    <!-- Notifications List -->
+    <div class="space-y-4">
+        <!-- Unread Notification -->
+        <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6 border-l-4 border-blue-500">
+            <div class="flex items-start justify-between">
+                <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                        <div class="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
+                            <i class="fas fa-info text-blue-600"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-medium text-gray-900 dark:text-white">
+                            {% trans "System Update Available" %}
+                        </h3>
+                        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                            {% trans "A new version of the grocery store management system is available with enhanced features and security improvements." %}
+                        </p>
+                        <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                            {% trans "2 hours ago" %}
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button class="text-blue-600 hover:text-blue-500 text-sm">
+                        {% trans "Mark as read" %}
+                    </button>
+                    <button class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Success Notification -->
+        <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6 border-l-4 border-green-500">
+            <div class="flex items-start justify-between">
+                <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                        <div class="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center">
+                            <i class="fas fa-check text-green-600"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-medium text-gray-900 dark:text-white">
+                            {% trans "Product Added Successfully" %}
+                        </h3>
+                        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                            {% trans "New product 'Organic Bananas' has been added to your inventory successfully." %}
+                        </p>
+                        <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                            {% trans "5 hours ago" %}
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button class="text-green-600 hover:text-green-500 text-sm">
+                        {% trans "View Product" %}
+                    </button>
+                    <button class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Warning Notification -->
+        <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6 border-l-4 border-yellow-500">
+            <div class="flex items-start justify-between">
+                <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                        <div class="h-10 w-10 rounded-full bg-yellow-100 flex items-center justify-center">
+                            <i class="fas fa-exclamation-triangle text-yellow-600"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-medium text-gray-900 dark:text-white">
+                            {% trans "Low Stock Alert" %}
+                        </h3>
+                        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                            {% trans "3 products are running low on stock. Please consider restocking soon to avoid stockouts." %}
+                        </p>
+                        <div class="mt-2">
+                            <button class="text-yellow-600 hover:text-yellow-500 text-sm">
+                                {% trans "View Low Stock Items" %}
+                            </button>
+                        </div>
+                        <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                            {% trans "1 day ago" %}
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button class="text-yellow-600 hover:text-yellow-500 text-sm">
+                        {% trans "Mark as read" %}
+                    </button>
+                    <button class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Read Notification -->
+        <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6 border-l-4 border-gray-300 opacity-75">
+            <div class="flex items-start justify-between">
+                <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                        <div class="h-10 w-10 rounded-full bg-gray-100 flex items-center justify-center">
+                            <i class="fas fa-shopping-cart text-gray-600"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-medium text-gray-900 dark:text-white">
+                            {% trans "Daily Sales Report" %}
+                        </h3>
+                        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                            {% trans "Yesterday's sales report is now available. Total revenue: $1,234.56" %}
+                        </p>
+                        <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                            {% trans "2 days ago" %}
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button class="text-gray-600 hover:text-gray-500 text-sm">
+                        {% trans "View Report" %}
+                    </button>
+                    <button class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- More notifications... -->
+        <div class="text-center py-8">
+            <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md">
+                {% trans "Load More Notifications" %}
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

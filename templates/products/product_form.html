@@ -1,0 +1,230 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+{% load widget_tweaks %}
+
+{% block title %}{% if form.instance.pk %}{% trans "Edit Product" %}{% else %}{% trans "Add Product" %}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="px-4 py-6 sm:px-0">
+    <!-- Page Header -->
+    <div class="mb-8">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900 dark:text-white">
+                    {% if form.instance.pk %}{% trans "Edit Product" %}{% else %}{% trans "Add New Product" %}{% endif %}
+                </h1>
+                <p class="mt-2 text-gray-600 dark:text-gray-400">
+                    {% if form.instance.pk %}{% trans "Update product information" %}{% else %}{% trans "Create a new product for your inventory" %}{% endif %}
+                </p>
+            </div>
+            <a href="{% url 'products:list' %}" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md">
+                <i class="fas fa-arrow-left mr-2"></i>{% trans "Back to Products" %}
+            </a>
+        </div>
+    </div>
+    
+    <!-- Form -->
+    <div class="bg-white dark:bg-gray-800 shadow rounded-lg">
+        <form method="post" enctype="multipart/form-data" class="p-6">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+                <div class="mb-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Basic Information -->
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-4">{% trans "Basic Information" %}</h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label for="{{ form.name.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                                    {% trans "Product Name" %} <span class="text-red-500">*</span>
+                                </label>
+                                {{ form.name|add_class:"form-input" }}
+                                {% if form.name.errors %}
+                                    <p class="mt-1 text-sm text-red-600">
+                                        {% for error in form.name.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </p>
+                                {% endif %}
+                            </div>
+                            
+                            <div>
+                                <label for="{{ form.description.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                                    {% trans "Description" %}
+                                </label>
+                                {{ form.description|add_class:"form-input" }}
+                                {% if form.description.errors %}
+                                    <p class="mt-1 text-sm text-red-600">
+                                        {% for error in form.description.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </p>
+                                {% endif %}
+                            </div>
+                            
+                            <div>
+                                <label for="{{ form.category.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                                    {% trans "Category" %} <span class="text-red-500">*</span>
+                                </label>
+                                {{ form.category|add_class:"form-input" }}
+                                {% if form.category.errors %}
+                                    <p class="mt-1 text-sm text-red-600">
+                                        {% for error in form.category.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pricing & Stock -->
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-4">{% trans "Pricing & Stock" %}</h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label for="{{ form.price.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                                    {% trans "Price" %} ($) <span class="text-red-500">*</span>
+                                </label>
+                                {{ form.price|add_class:"form-input" }}
+                                {% if form.price.errors %}
+                                    <p class="mt-1 text-sm text-red-600">
+                                        {% for error in form.price.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </p>
+                                {% endif %}
+                            </div>
+                            
+                            <div>
+                                <label for="{{ form.stock_quantity.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                                    {% trans "Stock Quantity" %} <span class="text-red-500">*</span>
+                                </label>
+                                {{ form.stock_quantity|add_class:"form-input" }}
+                                {% if form.stock_quantity.errors %}
+                                    <p class="mt-1 text-sm text-red-600">
+                                        {% for error in form.stock_quantity.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </p>
+                                {% endif %}
+                            </div>
+                            
+                            <div>
+                                <label for="{{ form.status.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                                    {% trans "Status" %}
+                                </label>
+                                {{ form.status|add_class:"form-input" }}
+                                {% if form.status.errors %}
+                                    <p class="mt-1 text-sm text-red-600">
+                                        {% for error in form.status.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </p>
+                                {% endif %}
+                            </div>
+                            
+                            <div>
+                                <label for="{{ form.barcode.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                                    {% trans "Barcode" %}
+                                </label>
+                                {{ form.barcode|add_class:"form-input" }}
+                                {% if form.barcode.errors %}
+                                    <p class="mt-1 text-sm text-red-600">
+                                        {% for error in form.barcode.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Image -->
+            <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-4">{% trans "Product Image" %}</h3>
+                
+                <div class="flex items-center space-x-6">
+                    <div class="flex-shrink-0">
+                        {% if form.instance.image %}
+                            <img src="{{ form.instance.image.url }}" alt="{{ form.instance.name }}" class="h-20 w-20 object-cover rounded-lg">
+                        {% else %}
+                            <div class="h-20 w-20 bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-image text-gray-400 text-2xl"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="flex-1">
+                        <label for="{{ form.image.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            {% trans "Upload Image" %}
+                        </label>
+                        {{ form.image }}
+                        {% if form.image.errors %}
+                            <p class="mt-1 text-sm text-red-600">
+                                {% for error in form.image.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </p>
+                        {% endif %}
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                            {% trans "Upload a product image. Recommended size: 400x400px" %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Form Actions -->
+            <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                <div class="flex justify-end space-x-3">
+                    <a href="{% url 'products:list' %}" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md">
+                        {% trans "Cancel" %}
+                    </a>
+                    <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md">
+                        {% if form.instance.pk %}
+                            <i class="fas fa-save mr-2"></i>{% trans "Update Product" %}
+                        {% else %}
+                            <i class="fas fa-plus mr-2"></i>{% trans "Create Product" %}
+                        {% endif %}
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Add form styling
+document.addEventListener('DOMContentLoaded', function() {
+    const formInputs = document.querySelectorAll('input, textarea, select');
+    formInputs.forEach(input => {
+        if (input.type !== 'file' && input.type !== 'checkbox' && input.type !== 'radio') {
+            input.classList.add('form-input');
+        }
+    });
+    
+    // Add file input styling
+    const fileInput = document.querySelector('input[type="file"]');
+    if (fileInput) {
+        fileInput.classList.add('block', 'w-full', 'text-sm', 'text-gray-500', 'dark:text-gray-400', 
+                              'file:mr-4', 'file:py-2', 'file:px-4', 'file:rounded-md', 
+                              'file:border-0', 'file:text-sm', 'file:font-semibold', 
+                              'file:bg-green-50', 'file:text-green-700', 'hover:file:bg-green-100');
+    }
+});
+</script>
+{% endblock %}

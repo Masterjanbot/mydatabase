@@ -1,0 +1,278 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "AI Assistant" %}{% endblock %}
+
+{% block content %}
+<div class="px-4 py-6 sm:px-0 h-screen flex flex-col">
+    <!-- Chat Header -->
+    <div class="bg-white dark:bg-gray-800 shadow rounded-t-lg p-4 border-b border-gray-200 dark:border-gray-700">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="flex-shrink-0">
+                    <div class="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center">
+                        <i class="fas fa-robot text-green-600"></i>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{% trans "AI Assistant" %}</h2>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">{% trans "Ask me anything about your grocery store" %}</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button onclick="clearChat()" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                    <i class="fas fa-trash"></i>
+                </button>
+                <button onclick="toggleFullscreen()" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                    <i class="fas fa-expand"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Chat Messages -->
+    <div class="flex-1 bg-gray-50 dark:bg-gray-900 overflow-y-auto p-4" id="chatMessages">
+        <div class="space-y-4">
+            <!-- Welcome Message -->
+            <div class="flex justify-start">
+                <div class="flex-shrink-0">
+                    <div class="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center">
+                        <i class="fas fa-robot text-green-600 text-sm"></i>
+                    </div>
+                </div>
+                <div class="ml-3 max-w-lg">
+                    <div class="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
+                        <p class="text-sm text-gray-900 dark:text-white">
+                            {% trans "Hello! I'm your AI assistant for the grocery store management system. I can help you with:" %}
+                        </p>
+                        <ul class="mt-2 text-sm text-gray-600 dark:text-gray-400 list-disc list-inside">
+                            <li>{% trans "Sales analytics and reports" %}</li>
+                            <li>{% trans "Product inventory information" %}</li>
+                            <li>{% trans "Customer insights" %}</li>
+                            <li>{% trans "Stock management recommendations" %}</li>
+                        </ul>
+                        <p class="mt-2 text-sm text-gray-900 dark:text-white">
+                            {% trans "What would you like to know?" %}
+                        </p>
+                    </div>
+                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                        {% trans "Just now" %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Suggested Questions -->
+    <div class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 p-4">
+        <div class="mb-3">
+            <p class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{% trans "Suggested Questions:" %}</p>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="sendSuggestedQuestion('What are my best-selling products?')" 
+                        class="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full text-sm hover:bg-gray-200 dark:hover:bg-gray-600">
+                    {% trans "Best selling products" %}
+                </button>
+                <button onclick="sendSuggestedQuestion('How much revenue did we make today?')" 
+                        class="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full text-sm hover:bg-gray-200 dark:hover:bg-gray-600">
+                    {% trans "Today's revenue" %}
+                </button>
+                <button onclick="sendSuggestedQuestion('Which products are low in stock?')" 
+                        class="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full text-sm hover:bg-gray-200 dark:hover:bg-gray-600">
+                    {% trans "Low stock items" %}
+                </button>
+                <button onclick="sendSuggestedQuestion('Show me sales trends for this month')" 
+                        class="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full text-sm hover:bg-gray-200 dark:hover:bg-gray-600">
+                    {% trans "Sales trends" %}
+                </button>
+            </div>
+        </div>
+        
+        <!-- Message Input -->
+        <form id="chatForm" class="flex space-x-2">
+            <div class="flex-1 relative">
+                <input type="text" 
+                       id="messageInput"
+                       placeholder="{% trans 'Ask me anything about your grocery store...' %}" 
+                       class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-white"
+                       autocomplete="off">
+                <button type="button" onclick="attachFile()" class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                    <i class="fas fa-paperclip"></i>
+                </button>
+            </div>
+            <button type="submit" 
+                    class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg flex items-center space-x-2 transition-colors">
+                <span>{% trans "Send" %}</span>
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Typing Indicator (Hidden by default) -->
+<div id="typingIndicator" class="hidden flex justify-start">
+    <div class="flex-shrink-0">
+        <div class="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center">
+            <i class="fas fa-robot text-green-600 text-sm"></i>
+        </div>
+    </div>
+    <div class="ml-3">
+        <div class="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
+            <div class="flex space-x-1">
+                <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let currentSessionId = null;
+    
+    // Initialize chat
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('chatForm');
+        const input = document.getElementById('messageInput');
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            sendMessage();
+        });
+        
+        // Focus on input
+        input.focus();
+    });
+    
+    // Get CSRF token
+    const csrfToken = '{{ csrf_token }}';
+    
+    function sendMessage() {
+        const input = document.getElementById('messageInput');
+        const message = input.value.trim();
+        
+        if (!message) return;
+        
+        // Add user message to chat
+        addMessage(message, 'user');
+        input.value = '';
+        
+        // Show typing indicator
+        showTypingIndicator();
+        
+        // Send to server
+        fetch('{% url "ai_chat:send_message" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': csrfToken,
+            },
+            body: `message=${encodeURIComponent(message)}&session_id=${currentSessionId || ''}`
+        })
+        .then(response => response.json())
+        .then(data => {
+            hideTypingIndicator();
+            if (data.success) {
+                addMessage(data.ai_response, 'ai');
+                currentSessionId = data.session_id || currentSessionId;
+            } else {
+                addMessage('Sorry, I encountered an error. Please try again.', 'ai');
+            }
+        })
+        .catch(error => {
+            hideTypingIndicator();
+            addMessage('Sorry, I encountered an error. Please try again.', 'ai');
+        });
+    }
+    
+    function addMessage(content, type) {
+        const messagesContainer = document.getElementById('chatMessages');
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `flex ${type === 'user' ? 'justify-end' : 'justify-start'}`;
+        
+        const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        
+        if (type === 'user') {
+            messageDiv.innerHTML = `
+                <div class="max-w-lg">
+                    <div class="bg-green-600 text-white rounded-lg p-4 shadow">
+                        <p class="text-sm">${content}</p>
+                    </div>
+                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400 text-right">${time}</p>
+                </div>
+            `;
+        } else {
+            messageDiv.innerHTML = `
+                <div class="flex-shrink-0">
+                    <div class="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center">
+                        <i class="fas fa-robot text-green-600 text-sm"></i>
+                    </div>
+                </div>
+                <div class="ml-3 max-w-lg">
+                    <div class="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
+                        <p class="text-sm text-gray-900 dark:text-white">${content}</p>
+                    </div>
+                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">${time}</p>
+                </div>
+            `;
+        }
+        
+        messagesContainer.querySelector('.space-y-4').appendChild(messageDiv);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+    
+    function showTypingIndicator() {
+        const messagesContainer = document.getElementById('chatMessages');
+        const indicator = document.getElementById('typingIndicator');
+        messagesContainer.querySelector('.space-y-4').appendChild(indicator.cloneNode(true));
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+    
+    function hideTypingIndicator() {
+        const messagesContainer = document.getElementById('chatMessages');
+        const indicators = messagesContainer.querySelectorAll('#typingIndicator');
+        indicators.forEach(indicator => indicator.remove());
+    }
+    
+    function sendSuggestedQuestion(question) {
+        document.getElementById('messageInput').value = question;
+        sendMessage();
+    }
+    
+    function clearChat() {
+        if (confirm('Are you sure you want to clear the chat history?')) {
+            location.reload();
+        }
+    }
+    
+    function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+        } else {
+            document.exitFullscreen();
+        }
+    }
+    
+    function attachFile() {
+        // Placeholder for file attachment functionality
+        alert('File attachment feature coming soon!');
+    }
+    
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+</script>
+{% endblock %}
